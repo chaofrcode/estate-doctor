@@ -1,0 +1,1 @@
+{"exit_ip":true,"http":[{"expect":[200],"name":"homepage","url":"https://example.com"}],"tcp":[{"host":"127.0.0.1","name":"ssh","port":22},{"host":"127.0.0.1","name":"xray/vless","port":443},{"host":"127.0.0.1","name":"caddy http","port":80}],"timeout":5,"tls":["example.com"]}
