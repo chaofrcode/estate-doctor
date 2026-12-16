@@ -1,6 +1,6 @@
 # estate-doctor 🩺
 
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) [![CI](https://github.com/chaofrcode/estate-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/chaofrcode/estate-doctor/actions/workflows/ci.yml)
 
 > 一条命令检查你的自建服务器健不健康：端口通不通、网站打不打得开、证书还有几天到期、出口 IP 在哪。
 >
@@ -73,10 +73,6 @@ straight into cron or a systemd timer:
 - [ ] Telegram / webhook alert when a check flips to FAIL
 - [ ] Service state via `systemctl is-active` for local units
 - [ ] Latency history + tiny sparkline report
-
-## Examples
-
-Runnable examples with real output live in [`examples/`](examples/).
 
 ## License
 
