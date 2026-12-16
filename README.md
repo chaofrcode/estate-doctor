@@ -74,6 +74,10 @@ straight into cron or a systemd timer:
 - [ ] Service state via `systemctl is-active` for local units
 - [ ] Latency history + tiny sparkline report
 
+## Examples
+
+Runnable examples with real output live in [`examples/`](examples/).
+
 ## License
 
 MIT

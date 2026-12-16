@@ -117,10 +117,14 @@ def run(config: dict) -> list[dict]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="Example: python3 estate_doctor.py -c estate.json --json  "
+               "(exit 0 = all checks passed, 1 = something failed)")
     parser.add_argument("-c", "--config", default="estate.json",
                         help="config file (default: estate.json, built-in defaults if absent)")
-    parser.add_argument("--json", action="store_true", help="output JSON")
+    parser.add_argument("--json", action="store_true",
+                        help="output JSON instead of text (cron/log friendly)")
     args = parser.parse_args()
 
     path = Path(args.config)
