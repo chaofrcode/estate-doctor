@@ -1,5 +1,19 @@
 # estate-doctor 🩺
 
+[![CI](https://github.com/chaofrcode/estate-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/chaofrcode/estate-doctor/actions/workflows/ci.yml) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+> 一条命令检查你的自建服务器健不健康：端口通不通、网站打不打得开、证书还有几天到期、出口 IP 在哪。
+>
+> One command to check whether your self-hosted stack is healthy: ports, HTTP, TLS expiry and exit IP.
+
+**快速开始 / Quick start**（Python 3.9+，零依赖 / zero dependencies）：
+
+```bash
+git clone https://github.com/chaofrcode/estate-doctor.git && cd estate-doctor && cp estate.example.json estate.json && python3 estate_doctor.py
+```
+
+---
+
 One-command health check for a small self-hosted stack — the companion
 tool to my [150 RMB Digital Real Estate](https://github.com/chaofrcode/150rmb-digital-estate)
 setup (Xray + Caddy + Python on a budget VPS).
