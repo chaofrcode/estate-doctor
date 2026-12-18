@@ -11,6 +11,7 @@ Usage:
     python3 estate_doctor.py                # uses ./estate.json if present
     python3 estate_doctor.py -c my.json     # custom config
     python3 estate_doctor.py --json         # machine-readable output
+    python3 estate_doctor.py --demo         # fake data, no network
 
 Exit code 0 when every check passes, 1 otherwise — cron/systemd friendly.
 """
@@ -101,6 +102,20 @@ def check_exit_ip(timeout: float) -> dict:
                 "detail": f"lookup failed ({exc})"}
 
 
+DEMO_RESULTS = [
+    {"name": "ssh", "kind": "tcp", "ok": True,
+     "detail": "127.0.0.1:22 open in 3ms"},
+    {"name": "xray/vless", "kind": "tcp", "ok": True,
+     "detail": "127.0.0.1:443 open in 2ms"},
+    {"name": "homepage", "kind": "http", "ok": True,
+     "detail": "https://example.com -> 200 in 84ms"},
+    {"name": "example.com", "kind": "tls", "ok": True,
+     "detail": "cert expires in 61 days (2027-02-12)"},
+    {"name": "exit ip", "kind": "ip", "ok": True,
+     "detail": "203.0.113.7 · United States Los Angeles · Example ISP (ASN 64500)"},
+]
+
+
 def run(config: dict) -> list[dict]:
     timeout = float(config.get("timeout", 5))
     results: list[dict] = []
@@ -125,12 +140,18 @@ def main() -> int:
                         help="config file (default: estate.json, built-in defaults if absent)")
     parser.add_argument("--json", action="store_true",
                         help="output JSON instead of text (cron/log friendly)")
+    parser.add_argument("--demo", action="store_true",
+                        help="print fake results, no config or network needed")
     args = parser.parse_args()
 
-    path = Path(args.config)
-    config = json.loads(path.read_text(encoding="utf-8")) if path.exists() else DEFAULT_CONFIG
-
-    results = run(config)
+    if args.demo:
+        results = [dict(r) for r in DEMO_RESULTS]
+        if not args.json:
+            print("DEMO MODE - fake data, no network")
+    else:
+        path = Path(args.config)
+        config = json.loads(path.read_text(encoding="utf-8")) if path.exists() else DEFAULT_CONFIG
+        results = run(config)
     all_ok = all(r["ok"] for r in results)
 
     if args.json:

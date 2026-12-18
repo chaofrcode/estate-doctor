@@ -9,7 +9,8 @@
 **快速开始 / Quick start**（Python 3.9+，零依赖 / zero dependencies）：
 
 ```bash
-git clone https://github.com/chaofrcode/estate-doctor.git && cd estate-doctor && cp estate.example.json estate.json && python3 estate_doctor.py
+git clone https://github.com/chaofrcode/estate-doctor.git && cd estate-doctor && python3 estate_doctor.py --demo  # fake data first, no config needed
+cp estate.example.json estate.json && python3 estate_doctor.py  # then your real stack
 ```
 
 ---
