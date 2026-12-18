@@ -74,6 +74,24 @@ straight into cron or a systemd timer:
 - [ ] Service state via `systemctl is-active` for local units
 - [ ] Latency history + tiny sparkline report
 
+## Examples
+
+Runnable examples with real output live in [`examples/`](examples/).
+
+## 与替代方案对比 / How it compares
+
+| | estate-doctor | Uptime Kuma | 手写 shell 脚本 |
+|---|---|---|---|
+| 部署 | 单文件，零依赖 | Docker/Node 服务常驻 | 自己拼凑 |
+| 检查项 | 端口+HTTP+TLS到期+出口IP | HTTP/TCP/DNS 等，面板强 | 看你写多少 |
+| 适合 | 小 VPS / cron 定时体检 | 要可视化面板和告警 | 一次性检查 |
+| 退出码 | 0/1，可接 cron | 面板为主 | 不统一 |
+
+要面板和告警用 Uptime Kuma；只要一条命令知道服务器健不健康，用这个。
+
+## 相关工具 / Related
+[ip-purity](https://github.com/chaofrcode/ip-purity) · [vless-link](https://github.com/chaofrcode/vless-link) · [clash-node-check](https://github.com/chaofrcode/clash-node-check) · YouTube [Pipa工具实测](https://www.youtube.com/@PipaTools)
+
 ## License
 
 MIT
